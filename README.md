@@ -36,41 +36,6 @@ Business rules (entities, use cases) never reference EF Core, ASP.NET Core, or S
 | Validation | FluentValidation |
 | API docs | Swagger / OpenAPI (Swashbuckle) |
 
-## Getting started
-
-**Prerequisites:** .NET 10 SDK, SQL Server (LocalDB is enough for local dev).
-
-```bash
-# Restore & build
-dotnet build
-
-# Apply the database schema (the API also does this automatically on startup)
-dotnet ef database update --project FortuneInfrastructure --startup-project FortuneTeller
-
-# Run the API
-dotnet run --project FortuneTeller
-```
-
-Swagger UI is available at `/swagger` in the Development environment.
-
-### Configuration
-
-Set these in `FortuneTeller/appsettings.json` / `appsettings.Development.json` (or environment variables / user-secrets in production):
-
-```json
-{
-  "ConnectionStrings": { "Database": "<your SQL Server connection string>" },
-  "Jwt": {
-    "Issuer": "FortuneTeller",
-    "Audience": "FortuneTeller.Client",
-    "Secret": "<at least 32 characters>",
-    "AccessTokenLifetimeMinutes": 15,
-    "RefreshTokenLifetimeDays": 7
-  }
-}
-```
-
-The `Secret` in `appsettings.Development.json` is a placeholder for local development only — replace it before deploying anywhere real.
 
 ## API overview
 
@@ -85,4 +50,3 @@ The `Secret` in `appsettings.Development.json` is a placeholder for local develo
 | Group expenses | `GET/POST /api/groups/{groupId}/expenses` |
 | Settlements | `GET /api/groups/{groupId}/balances`, `GET /api/groups/{groupId}/simplify-debts`, `POST /api/groups/{groupId}/settlements` |
 
-All endpoints except `auth/*` require a `Bearer` JWT access token.
