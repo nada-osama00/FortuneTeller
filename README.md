@@ -50,3 +50,30 @@ Business rules (entities, use cases) never reference EF Core, ASP.NET Core, or S
 | Group expenses | `GET/POST /api/groups/{groupId}/expenses` |
 | Settlements | `GET /api/groups/{groupId}/balances`, `GET /api/groups/{groupId}/simplify-debts`, `POST /api/groups/{groupId}/settlements` |
 
+All endpoints except `auth/*` require a `Bearer` JWT access token.
+
+## Frontend
+
+`FortuneTeller.Client/` is a plain HTML/CSS/JS client (no build step, no
+framework) covering every endpoint above: accounts, categories, paged/
+filterable transactions, monthly budgets with spend progress, and shared
+groups with Equal/Percentage/Exact/Shares expense splitting, balances and
+debt simplification.
+
+Run the API (`dotnet run --launch-profile http`, serving `http://localhost:5189`),
+then serve the client directory with any static server, e.g.:
+
+```sh
+cd FortuneTeller.Client
+npx serve .        # or: python -m http.server 5500
+```
+
+Open it and log in — it talks to `http://localhost:5189/api` by default
+(change it from the login screen if your API runs elsewhere).
+
+CORS is config-driven via `Cors:AllowedOrigins` in `appsettings.*.json`
+(not `AllowAnyOrigin`). `appsettings.Development.json` already lists the
+common local static-server ports (`5500`, `3000`, `5173`, `8000`, `8080`);
+add your own if you serve the client from somewhere else. The base
+`appsettings.json` ships with an empty list, so a real deploy must set
+its own explicit allowed origins.
