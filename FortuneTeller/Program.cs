@@ -29,13 +29,15 @@ namespace FortuneTeller
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
-            // Dev-only CORS so a locally-served frontend (any origin/port) can call this API.
-            // Safe with AllowAnyOrigin here because auth uses a Bearer header, never cookies.
+            // CORS for the locally-served frontend. Origins come from config (Cors:AllowedOrigins)
+            // instead of AllowAnyOrigin, so only the hosts the frontend is actually served from can call the API.
             const string frontendCorsPolicy = "FrontendDev";
+            var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
+                ?? Array.Empty<string>();
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy(frontendCorsPolicy, policy =>
-                    policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+                    policy.WithOrigins(allowedOrigins).AllowAnyMethod().AllowAnyHeader());
             });
 
             var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>()

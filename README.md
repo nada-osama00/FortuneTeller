@@ -104,6 +104,11 @@ npx serve .        # or: python -m http.server 5500
 ```
 
 Open it and log in — it talks to `http://localhost:5189/api` by default
-(change it from the login screen if your API runs elsewhere). The API's
-`Program.cs` enables permissive CORS (`AllowAnyOrigin`) for this reason;
-it's a dev-only setting and should be scoped down before any real deploy.
+(change it from the login screen if your API runs elsewhere).
+
+CORS is config-driven via `Cors:AllowedOrigins` in `appsettings.*.json`
+(not `AllowAnyOrigin`). `appsettings.Development.json` already lists the
+common local static-server ports (`5500`, `3000`, `5173`, `8000`, `8080`);
+add your own if you serve the client from somewhere else. The base
+`appsettings.json` ships with an empty list, so a real deploy must set
+its own explicit allowed origins.
