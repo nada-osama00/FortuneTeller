@@ -29,6 +29,15 @@ namespace FortuneTeller
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
 
+            // Dev-only CORS so a locally-served frontend (any origin/port) can call this API.
+            // Safe with AllowAnyOrigin here because auth uses a Bearer header, never cookies.
+            const string frontendCorsPolicy = "FrontendDev";
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy(frontendCorsPolicy, policy =>
+                    policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader());
+            });
+
             var jwtSettings = builder.Configuration.GetSection(JwtSettings.SectionName).Get<JwtSettings>()
                 ?? throw new InvalidOperationException("Jwt configuration section is missing.");
 
@@ -100,6 +109,8 @@ namespace FortuneTeller
             }
 
             app.UseHttpsRedirection();
+
+            app.UseCors(frontendCorsPolicy);
 
             app.UseAuthentication();
             app.UseAuthorization();
