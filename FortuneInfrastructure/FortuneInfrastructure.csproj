@@ -17,9 +17,9 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="*" />
-    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="*" />
-    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="*" />
+    <PackageReference Include="Microsoft.Extensions.Identity.Core" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.10" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.26.0" />
   </ItemGroup>
 
   <ItemGroup>
