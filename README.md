@@ -86,3 +86,24 @@ The `Secret` in `appsettings.Development.json` is a placeholder for local develo
 | Settlements | `GET /api/groups/{groupId}/balances`, `GET /api/groups/{groupId}/simplify-debts`, `POST /api/groups/{groupId}/settlements` |
 
 All endpoints except `auth/*` require a `Bearer` JWT access token.
+
+## Frontend
+
+`FortuneTeller.Client/` is a plain HTML/CSS/JS client (no build step, no
+framework) covering every endpoint above: accounts, categories, paged/
+filterable transactions, monthly budgets with spend progress, and shared
+groups with Equal/Percentage/Exact/Shares expense splitting, balances and
+debt simplification.
+
+Run the API (`dotnet run --launch-profile http`, serving `http://localhost:5189`),
+then serve the client directory with any static server, e.g.:
+
+```sh
+cd FortuneTeller.Client
+npx serve .        # or: python -m http.server 5500
+```
+
+Open it and log in — it talks to `http://localhost:5189/api` by default
+(change it from the login screen if your API runs elsewhere). The API's
+`Program.cs` enables permissive CORS (`AllowAnyOrigin`) for this reason;
+it's a dev-only setting and should be scoped down before any real deploy.
